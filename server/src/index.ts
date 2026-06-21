@@ -97,7 +97,7 @@ app.use('/api', adminRoutes);
 
 // ─── Global Error Handler (must be last) ──────────────────────
 
-app.use(globalErrorHandler as any);
+app.use(globalErrorHandler);
 
 // ─── Start Server ─────────────────────────────────────────────
 
