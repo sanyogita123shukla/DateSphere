@@ -62,14 +62,12 @@ Regex-based filters run at both the API middleware layer and the database layer,
 
 - **Real-time chat** via Socket.IO with room-scoped event isolation
 - **Vibe-matching engine** using cosine similarity on sentence embeddings (`@xenova/transformers`)
-  <br>
 - **JWT authentication** with `bcryptjs` password hashing
 - **Focus Lock** — browsing disabled at the API level while a connection is active
 - **Slot economy** — monthly connection quota enforced server-side
 - **PII filtering** — regex guards on message persistence and profile updates
 - **Connection Badge** — lifetime match history surfaced per profile
 - **Admin dashboard** for platform moderation
-  <br>
 - **Rate limiting** via `express-rate-limit` on all public endpoints
 - **Security headers** via `helmet`
 - **Dockerized** — single `docker-compose up --build` brings the full stack online
