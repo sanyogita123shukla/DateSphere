@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction, ErrorRequestHandler } from 'express';
 
 /**
  * Global async error handler for Express routes.
@@ -16,12 +16,12 @@ export function asyncHandler(
  * Global error handling middleware.
  * Must be registered LAST with app.use().
  */
-export function globalErrorHandler(
-  err: Error & { statusCode?: number; code?: string },
+export const globalErrorHandler: ErrorRequestHandler = (
+  err: any,
   _req: Request,
   res: Response,
   _next: NextFunction
-): void {
+): void => {
   const statusCode = err.statusCode || 500;
   const isDev = process.env.NODE_ENV !== 'production';
 

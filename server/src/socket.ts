@@ -142,10 +142,8 @@ export function emitConnectionAccepted(
   data: { connectionId: number; partnerId: number; partnerName: string }
 ): void {
   const targetSockets = onlineUsers.get(targetUserId);
-  if (targetSockets) {
-    for (const socketId of targetSockets) {
-      io.to(socketId).emit('connection:accepted', data);
-    }
+  if (targetSockets && targetSockets.size > 0) {
+    io.to(Array.from(targetSockets)).emit('connection:accepted', data);
   }
 }
 
