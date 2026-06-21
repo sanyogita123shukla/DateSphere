@@ -1,5 +1,7 @@
 # DateSphere
 
+![Landing Page](./assets/LandingPage.png)
+
 > **Intentional Connections. One New Start. The DateSphere.**
 
 DateSphere is a full-stack, privacy-first dating platform built around a single thesis: **intentionality scales better than volume**. By enforcing scarcity, mutual consent, and real-time commitment locks, DateSphere replaces the swiping treadmill with a deliberate, high-signal matching experience.
@@ -53,6 +55,8 @@ Users receive a finite monthly slot budget (3–5 new connections). Disconnectin
 ### 3. Connection Badge (FR3)
 Each profile surfaces a **Lifetime Connection History** count visible to matched partners. This creates a soft accountability signal, discouraging chronic serial-browsing behavior.
 
+![Connections](./assets/Connections.png)
+
 ### 4. PII Masking (FR4)
 Regex-based filters run at both the API middleware layer and the database layer, auto-detecting and blocking phone numbers and email addresses shared in bios or chat messages before they are persisted or transmitted.
 
@@ -62,12 +66,16 @@ Regex-based filters run at both the API middleware layer and the database layer,
 
 - **Real-time chat** via Socket.IO with room-scoped event isolation
 - **Vibe-matching engine** using cosine similarity on sentence embeddings (`@xenova/transformers`)
+  <br>
+  ![Vibe Compatibility](./assets/VibeCompatability.png)
 - **JWT authentication** with `bcryptjs` password hashing
 - **Focus Lock** — browsing disabled at the API level while a connection is active
 - **Slot economy** — monthly connection quota enforced server-side
 - **PII filtering** — regex guards on message persistence and profile updates
 - **Connection Badge** — lifetime match history surfaced per profile
 - **Admin dashboard** for platform moderation
+  <br>
+  ![Admin Dashboard](./assets/Dashboard.png)
 - **Rate limiting** via `express-rate-limit` on all public endpoints
 - **Security headers** via `helmet`
 - **Dockerized** — single `docker-compose up --build` brings the full stack online
